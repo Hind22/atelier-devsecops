@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion</title>
+</head>
+<body>
+  <main>
+    <h1>Connexion</h1>
+    <form id="login-form">
+      <label for="username">Identifiant</label>
+      <input id="username" name="username" type="text" required>
+
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" required>
+
+      <button type="submit">Connexion</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      message.textContent = '';
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: form.elements.username.value,
+            password: form.elements.password.value
+          })
+        });
+        const result = await response.json();
+        message.textContent = result.message;
+      } catch {
+        message.textContent = 'Une erreur est survenue. Réessayez.';
+      }
+    });
+  </script>
+</body>
+</html>
